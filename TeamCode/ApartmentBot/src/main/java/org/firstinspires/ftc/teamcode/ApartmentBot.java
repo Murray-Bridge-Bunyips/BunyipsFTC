@@ -206,14 +206,11 @@ public class ApartmentBot extends RobotConfig {
 
         DriveModel driveModel = new DriveModel.Builder()
                 .setInPerTick((142-length)/64089)
-                .setLateralInPerTick(1)
-                .setTrackWidthTicks(1)
                 .build();
         MotionProfile motionProfile = new MotionProfile.Builder()
                 .setMaxWheelVel(InchesPerSecond.of(1))
-                .setKv(1)
-                .setKs(1)
-                .setKa(1)
+                .setKv(0.00032420949555215107)
+                .setKs(1.8241831742619636)
                 .build();
         MecanumGains mecanumGains = new MecanumGains.Builder()
                 .setAxialGain(3.5)
