@@ -11,6 +11,7 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Time;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware.IMUEx;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware.Motor;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.hardware.ServoEx;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.localization.PinpointLocalizer;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.parameters.DriveModel;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.parameters.MecanumGains;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.roadrunner.parameters.MotionProfile;
@@ -20,6 +21,7 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.subsystems.drive.MecanumDrive;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.ParallelTaskGroup;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.SequentialTaskGroup;
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -66,16 +68,22 @@ public class ApartmentBot extends RobotConfig {
          * Control 5: preventer
          */
         public ServoEx preventer;
-        /**
-         * ???: depol
-         */
-        public CRServo depollinator;
+//        /**
+//         * ???: depol
+//         */
+//        public CRServo depollinator;
 
 
         /**
          * Internally connected
          */
         public IMUEx imu;
+
+
+        /**
+         * Expansion 0: pinpoint
+         */
+        public GoBildaPinpointDriver pinpoint;
     }
 
     /**
@@ -98,10 +106,10 @@ public class ApartmentBot extends RobotConfig {
      */
     public Switch preventer;
 
-    /**
-     * Depollinator Actuator
-     */
-    public Actuator depollinator;
+//    /**
+//     * Depollinator Actuator
+//     */
+//    public Actuator depollinator;
 
     public double kP = 1;
     public double kI = 0;
@@ -132,8 +140,8 @@ public class ApartmentBot extends RobotConfig {
     public ParallelTaskGroup eject;
 
     //TODO: measure these in inches
-    public double width = 18;
-    public double length = 18;
+    public double width = 15;
+    public double length = 16;
     /**
      * Distance between the centre of the robot and its corners.
      */
@@ -184,9 +192,9 @@ public class ApartmentBot extends RobotConfig {
             d.setEndToEndTime(Seconds.of(0.8));
         });
 
-        hw.depollinator = getHardware("depol", CRServo.class, (d) -> {
-            d.setDirection(DcMotorSimple.Direction.FORWARD);
-        });
+//        hw.depollinator = getHardware("depol", CRServo.class, (d) -> {
+//            d.setDirection(DcMotorSimple.Direction.FORWARD);
+//        });
 
         hw.imu = getHardware("imu", IMUEx.class, (d) ->
                 d.lazyInitialize(new IMU.Parameters(new RevHubOrientationOnRobot(
@@ -194,8 +202,10 @@ public class ApartmentBot extends RobotConfig {
                         RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
                 ))));
 
+        hw.pinpoint = getHardware("pinpoint", GoBildaPinpointDriver.class);
+
         DriveModel driveModel = new DriveModel.Builder()
-                .setInPerTick(1)
+                .setInPerTick((142-length)/64089)
                 .setLateralInPerTick(1)
                 .setTrackWidthTicks(1)
                 .build();
@@ -210,8 +220,13 @@ public class ApartmentBot extends RobotConfig {
                 .setLateralGain(3.5)
                 .setHeadingGain(2)
                 .build();
+        PinpointLocalizer.Params localiserParams = new PinpointLocalizer.Params.Builder()
+                .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+                .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+                .build();
 
-        drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, hw.imu, hardwareMap.voltageSensor)
+        drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, IMUEx.none(), hardwareMap.voltageSensor)
+                .withLocalizer(new PinpointLocalizer(driveModel, localiserParams, hw.pinpoint))
                 .withName("drive");
 
         intake = new Actuator(hw.intake)
@@ -224,8 +239,8 @@ public class ApartmentBot extends RobotConfig {
         preventer = new Switch(hw.preventer)
                 .withName("preventerSub");
 
-        depollinator = new Actuator(hw.depollinator)
-                .withName("depollinatorSub");
+//        depollinator = new Actuator(hw.depollinator)
+//                .withName("depollinatorSub");
 
         launch = new SequentialTaskGroup(
                 preventer.tasks.close(),
