@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.BunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler;
+import au.edu.sa.mbhs.studentrobotics.bunyipslib.executables.UserSelection;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.FieldOrientableDriveTask;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicDriveTask;
 
@@ -22,14 +23,20 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.HolonomicDriveTask;
 @TeleOp(name = "TeleOp")
 public class TeleOphthalmology extends BunyipsOpMode {
     private final ApartmentBot robot = new ApartmentBot();
+    public static boolean FIELD_CENTRIC_ENABLED = false;
 
     @Override
     protected void onInit() {
         robot.init();
 
+        //TODO: test this, robot-centric should be used by default if no selection is made. also see what buttons need to be pressed and relay this to Matthew
+        UserSelection<String> fieldCentricSelector = new UserSelection<>(
+                (s) -> FIELD_CENTRIC_ENABLED = s == null || s.equals("FIELD-CENTRIC"), "ROBOT-CENTRIC", "FIELD-CENTRIC")
+                .captionLayer(0, "SELECT DRIVE MODE");
+        setInitTask(fieldCentricSelector.asAsyncTask());
+
         FieldOrientableDriveTask driveTask = new HolonomicDriveTask(gamepad1, robot.drive)
-                .withFieldCentric(() -> false);
-//                .withFieldCentric(() -> true);
+                .withFieldCentric(() -> FIELD_CENTRIC_ENABLED);
         robot.drive.setDefaultTask(driveTask);
 
         gamepad1.button(A)
