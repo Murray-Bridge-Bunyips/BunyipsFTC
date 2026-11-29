@@ -1,5 +1,9 @@
 package org.firstinspires.ftc.teamcode;
 
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.DegreesPerSecond;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.DegreesPerSecondPerSecond;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.FieldTilesPerSecond;
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.FieldTilesPerSecondPerSecond;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.InchesPerSecond;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
 
@@ -139,13 +143,12 @@ public class ApartmentBot extends RobotConfig {
      */
     public ParallelTaskGroup eject;
 
-    //TODO: measure these in inches
-    public double width = 15;
-    public double length = 16;
+    public final double width = 15;
+    public final double length = 16;
     /**
      * Distance between the centre of the robot and its corners.
      */
-    public double diagonal = 0.5 * Math.sqrt(Math.pow(width, 2) + Math.pow(length, 2));
+    public final double diagonal = 0.5 * Math.sqrt(Math.pow(width, 2) + Math.pow(length, 2));
 
     @Override
     protected void onRuntime() {
@@ -204,13 +207,31 @@ public class ApartmentBot extends RobotConfig {
 
         hw.pinpoint = getHardware("pinpoint", GoBildaPinpointDriver.class);
 
+        //TODO: Fix whatever is making it turn slightly while driving straight and retune
+
+        //For tuning, what needs to be done is:
+        // ForwardPushTest (setInPerTick)
+        // ForwardRampLogger (setKs, setKv)
+        // LateralRampLogger (setLateralInPerTick)
+        // AngularRampLogger (setTrackWidthTicks and setParYTicks, setPerpXTicks)
+        // LocalizationTest
+        // ManualFeedforwardTuner (tune kS, kV. setKa)
+        // ManualFeedbackTuner (setAxialGain, setLateralGain, setHeadingGain)
+        // OPTIONAL: Adjust constraints using LocalizationTest
         DriveModel driveModel = new DriveModel.Builder()
-                .setInPerTick((142-length)/64089)
+                .setInPerTick((142-length)/64089) //0.001966016
+                .setLateralInPerTick(1)
+                .setTrackWidthTicks(1)
                 .build();
         MotionProfile motionProfile = new MotionProfile.Builder()
-                .setMaxWheelVel(InchesPerSecond.of(1))
                 .setKv(0.00032420949555215107)
                 .setKs(1.8241831742619636)
+                .setKa(1)
+//                .setMaxWheelVel(FieldTilesPerSecond.of(1))
+//                .setMinProfileAccel(FieldTilesPerSecondPerSecond.of(1))
+//                .setMaxProfileAccel(FieldTilesPerSecondPerSecond.of(1))
+//                .setMaxAngVel(DegreesPerSecond.of(1))
+//                .setMaxAngAccel(DegreesPerSecondPerSecond.of(1))
                 .build();
         MecanumGains mecanumGains = new MecanumGains.Builder()
                 .setAxialGain(3.5)
@@ -218,8 +239,10 @@ public class ApartmentBot extends RobotConfig {
                 .setHeadingGain(2)
                 .build();
         PinpointLocalizer.Params localiserParams = new PinpointLocalizer.Params.Builder()
+                .setParYTicks(1)
+                .setPerpXTicks(1)
                 .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
-                .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
+                .setInitialPerpDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
                 .build();
 
         drive = new MecanumDrive(driveModel, motionProfile, mecanumGains, hw.fl, hw.bl, hw.br, hw.fr, IMUEx.none(), hardwareMap.voltageSensor)
