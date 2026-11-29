@@ -79,19 +79,19 @@ public class SpecterTeleOp extends BunyipsOpMode {
         StartingConfiguration.Position startConfig = Storage.memory().lastKnownStartingConfiguration;
         Vector2d goal1, goal2;
         if(startConfig == null){
-            goal1 = new Vector2d(21.5, -12); //Red goal
-            goal2 = new Vector2d(-21.5, -12);
+            goal1 = new Vector2d(14, -13); //Red goal
+            goal2 = new Vector2d(-14, -13);
             resetPose = new Pose2d(-60, -11, Math.toRadians(180));
         }
         else {
             if(startConfig.isBlue()){
-                goal1 = new Vector2d(-21.5, 12);
-                goal2 = new Vector2d(21.5, 12);
+                goal1 = new Vector2d(-14, 13);
+                goal2 = new Vector2d(14, 13);
                 resetPose = new Pose2d(60, 11, 0);
             }
             else{ //if red
-                goal1 = new Vector2d(21.5, -12);
-                goal2 = new Vector2d(-21.5, -12);
+                goal1 = new Vector2d(14, -13);
+                goal2 = new Vector2d(-14, -13);
                 resetPose = new Pose2d(-60, 11, Math.toRadians(180));
             }
         }
@@ -106,7 +106,7 @@ public class SpecterTeleOp extends BunyipsOpMode {
 
 
 
-
+        /*
 
 
         webcam = new Vision(hardwareMap.get(WebcamName.class, "webcam")).withName("Webcam");
@@ -134,10 +134,12 @@ public class SpecterTeleOp extends BunyipsOpMode {
         AlignToAprilTagTask.R_TOLERANCE = -20;
         AlignToAprilTagTask.DEFAULT_CONTROLLER.setPIDF(ALIGN_TO_APRILTAG_PIDF_COEFFICIENTS);
 
-        gamepad1.button(LEFT_BUMPER)
-                .whileTrue(new AlignToPointDriveTask(() -> goal1, gamepad1, robot.drive).withAlignmentOffset(Degrees.of(180)));
+        */
 
         gamepad1.button(RIGHT_BUMPER)
+                .whileTrue(new AlignToPointDriveTask(() -> goal1, gamepad1, robot.drive).withAlignmentOffset(Degrees.of(180)));
+
+        gamepad1.button(LEFT_BUMPER)
                 .whileTrue(new AlignToPointDriveTask(() -> goal2, gamepad1, robot.drive).withAlignmentOffset(Degrees.of(180)));
 
 
@@ -148,8 +150,8 @@ public class SpecterTeleOp extends BunyipsOpMode {
                 .whileTrue(robot.intake.tasks.run(0.8));
 
         gamepad1.button(B)
-                .whileTrue(robot.leftShooter.tasks.run(1390/1700.0))
-                .whileTrue(robot.rightShooter.tasks.run(1390/1700.0));
+                .whileTrue(robot.leftShooter.tasks.run(1410/1700.0))
+                .whileTrue(robot.rightShooter.tasks.run(1410/1700.0));
         gamepad1.button(DPAD_DOWN)
                 .onTrue(robot.gate.tasks.toggle());
 

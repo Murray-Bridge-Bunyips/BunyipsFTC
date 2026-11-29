@@ -55,15 +55,15 @@ public class Specter extends RobotConfig {
 
     public DualServos sweeper;
 
-    public static double LkP = 9;
+    public static double LkP = 11;
     public static double LkI = 0;
     public static double LkD = 0;
-    public static double LkF = 0.7; //0.662
+    public static double LkF = 0.8; //0.7
 
-    public static double RkP = 9;
+    public static double RkP = 11;
     public static double RkI = 0;
     public static double RkD = 0;
-    public static double RkF = 0.7;
+    public static double RkF = 0.8;
 
     public Vision webcam;
 
