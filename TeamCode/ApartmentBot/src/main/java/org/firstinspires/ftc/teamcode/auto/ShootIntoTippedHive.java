@@ -1,16 +1,11 @@
 package org.firstinspires.ftc.teamcode.auto;
 
-import androidx.annotation.Nullable;
-
-// ------ Recommended static imports for Scheduler, do not remove! --------
-import static au.edu.sa.mbhs.studentrobotics.bunyipslib.Scheduler.*;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Degrees;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Inches;
-import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.*;
-import static au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.Controls.Analog.*;
-import static au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.bases.Task.*;
-// ------------------------------------------------------------------------
+import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Radians;
 import static au.edu.sa.mbhs.studentrobotics.bunyipslib.external.units.Units.Seconds;
+
+import androidx.annotation.Nullable;
 
 import com.acmerobotics.roadrunner.IdentityPoseMap;
 import com.acmerobotics.roadrunner.Pose2d;
@@ -28,11 +23,14 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguratio
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.util.Ref;
 import dev.frozenmilk.util.cell.RefCell;
 
+// ------ Recommended static imports for Scheduler, do not remove! --------
+// ------------------------------------------------------------------------
+
 /**
  * Waits, shoots preload pollen into the hive cell that will be facing up if it gets tipped,
  * then parks.
  *
- * This version works according to my brain and MeepMeep.
+ * This version works according to Virtual Robot.
  */
 @Autonomous(name = "Shoot into Tipped Hive", preselectTeleOp = "TeleOp")
 public class ShootIntoTippedHive extends AutonomousBunyipsOpMode {
@@ -47,8 +45,8 @@ public class ShootIntoTippedHive extends AutonomousBunyipsOpMode {
     protected void onInitialise() {
         robot.init();
         setOpModes(
-                StartingConfiguration.redLeft().tile(1-(((24-length)/2)/24)).forward(Inches.of(((24*2)-12)+((width/2)+(6.7/2))+1)).rotate(Degrees.of(90)),
-                StartingConfiguration.blueLeft().tile(1-(((24-length)/2)/24)).forward(Inches.of(((24*2)-12)+((width/2)+(6.7/2))+1)).rotate(Degrees.of(90))
+                StartingConfiguration.redLeft().tile(1-(((24-length)/2)/24)).forward(Inches.of(((24*2)-12)+((width/2)+(6.7/2))+1)).rotate(Degrees.of(270)),
+                StartingConfiguration.blueLeft().tile(1-(((24-length)/2)/24)).forward(Inches.of(((24*2)-12)+((width/2)+(6.7/2))+1)).rotate(Degrees.of(270))
         ).assignButton(0, 0, Controls.B).assignButton(0, 1, Controls.X);
     }
 
@@ -66,7 +64,7 @@ public class ShootIntoTippedHive extends AutonomousBunyipsOpMode {
 
         add(robot.launch);
 
-        robot.drive.makeTrajectory(pose.get(), currentPoseMap)
+        robot.drive.makeTrajectory(new Pose2d(-70+(length/2), -24+(width/2)+(6.7/2)+1, Radians.convertFrom(0, Degrees)), currentPoseMap)
                 .strafeTo(new Vector2d((-24)*2,-24+(width/2)+(6.7/2)+1), Inches)
                 .strafeTo(new Vector2d((-24)*2,-10-(24*2)), Inches)
                 .addTask(pose);
