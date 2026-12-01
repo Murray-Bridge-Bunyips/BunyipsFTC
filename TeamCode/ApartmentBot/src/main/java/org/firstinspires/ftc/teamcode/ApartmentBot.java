@@ -207,8 +207,6 @@ public class ApartmentBot extends RobotConfig {
 
         hw.pinpoint = getHardware("pinpoint", GoBildaPinpointDriver.class);
 
-        //TODO: Fix whatever is making it turn slightly while driving straight and retune
-
         //For tuning, what needs to be done is:
         // ForwardPushTest (setInPerTick)
         // ForwardRampLogger (setKs, setKv)
@@ -219,19 +217,19 @@ public class ApartmentBot extends RobotConfig {
         // ManualFeedbackTuner (setAxialGain, setLateralGain, setHeadingGain)
         // OPTIONAL: Adjust constraints using LocalizationTest
         DriveModel driveModel = new DriveModel.Builder()
-                .setInPerTick((142-length)/64089) //0.001966016
-                .setLateralInPerTick(1)
-                .setTrackWidthTicks(1)
+                .setInPerTick((142-length)/63916) //0.00197133738
+                .setLateralInPerTick(0.0014077013761706306)
+                .setTrackWidthTicks(5416.534484592488)
                 .build();
         MotionProfile motionProfile = new MotionProfile.Builder()
-                .setKv(0.00032420949555215107)
-                .setKs(1.8241831742619636)
-                .setKa(1)
-//                .setMaxWheelVel(FieldTilesPerSecond.of(1))
+                .setKv(0.000336317463090877)
+                .setKs(1.3211258129240937)
+                .setKa(0.00001)
+                .setMaxWheelVel(InchesPerSecond.of(60))
 //                .setMinProfileAccel(FieldTilesPerSecondPerSecond.of(1))
 //                .setMaxProfileAccel(FieldTilesPerSecondPerSecond.of(1))
-//                .setMaxAngVel(DegreesPerSecond.of(1))
-//                .setMaxAngAccel(DegreesPerSecondPerSecond.of(1))
+                .setMaxAngVel(DegreesPerSecond.of(320))
+                .setMaxAngAccel(DegreesPerSecondPerSecond.of(320/0.6))
                 .build();
         MecanumGains mecanumGains = new MecanumGains.Builder()
                 .setAxialGain(3.5)
@@ -239,8 +237,8 @@ public class ApartmentBot extends RobotConfig {
                 .setHeadingGain(2)
                 .build();
         PinpointLocalizer.Params localiserParams = new PinpointLocalizer.Params.Builder()
-                .setParYTicks(1)
-                .setPerpXTicks(1)
+                .setParYTicks(-2333.9945717248447) //negative despite what tuner says
+                .setPerpXTicks(-2768.6594635695324)
                 .setInitialParDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
                 .setInitialPerpDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
                 .build();
@@ -255,7 +253,6 @@ public class ApartmentBot extends RobotConfig {
         output = new Actuator(hw.output)
                 .withName("outputSub");
 
-        //TODO: test if this still works after reversing hw.preventer rather than adding bounds here
         preventer = new Switch(hw.preventer)
                 .withName("preventerSub");
 
