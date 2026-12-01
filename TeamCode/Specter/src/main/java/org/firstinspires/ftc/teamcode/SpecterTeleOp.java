@@ -150,8 +150,8 @@ public class SpecterTeleOp extends BunyipsOpMode {
                 .whileTrue(robot.intake.tasks.run(0.8));
 
         gamepad1.button(B)
-                .whileTrue(robot.leftShooter.tasks.run(1410/1700.0))
-                .whileTrue(robot.rightShooter.tasks.run(1410/1700.0));
+                .whileTrue(robot.leftShooter.tasks.run(1430/1700.0))
+                .whileTrue(robot.rightShooter.tasks.run(1430/1700.0));
         gamepad1.button(DPAD_DOWN)
                 .onTrue(robot.gate.tasks.toggle());
 
@@ -163,8 +163,8 @@ public class SpecterTeleOp extends BunyipsOpMode {
                 .onTrue(robot.sweeper.tasks.toggleBoth());
 
         gamepad2.button(B)
-                .whileTrue(robot.leftShooter.tasks.run(1390/1700.0))
-                .whileTrue(robot.rightShooter.tasks.run(1390/1700.0));
+                .whileTrue(robot.leftShooter.tasks.run(1430/1700.0))
+                .whileTrue(robot.rightShooter.tasks.run(1430/1700.0));
 
         gamepad2.button(A)
 
@@ -173,8 +173,8 @@ public class SpecterTeleOp extends BunyipsOpMode {
                                 robot.gate.tasks.toggle(),
                         new ParallelTaskGroup(robot.intake.tasks.run(1),
                                 robot.transfer.tasks.run(1),
-                                robot.leftShooter.tasks.run(1390/1700.0),
-                                robot.rightShooter.tasks.run(1390/1700.0)
+                                robot.leftShooter.tasks.run(1430/1700.0),
+                                robot.rightShooter.tasks.run(1430/1700.0)
                 ).after(Seconds.of(0.25))))
                 .onFalse(robot.gate.tasks.toggle());
 

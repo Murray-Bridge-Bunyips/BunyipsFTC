@@ -40,11 +40,11 @@ public class RedSoloAutoPark extends AutonomousBunyipsOpMode {
                 .afterTime(0, robot.gate.tasks.toggle())
                 .strafeToLinearHeading(new Vector2d(55, -11), Inches, 0, Degrees)
                 .stopAndAdd(new ParallelTaskGroup(
-                        robot.leftShooter.tasks.runFor(Seconds.of(2.5), 1390/1700.0),
-                        robot.rightShooter.tasks.runFor(Seconds.of(2.5), 1390/1700.0),
+                        robot.leftShooter.tasks.runFor(Seconds.of(2.5), 1430/1700.0),
+                        robot.rightShooter.tasks.runFor(Seconds.of(2.5), 1430/1700.0),
                         new ParallelTaskGroup(
-                                robot.leftShooter.tasks.runFor(Seconds.of(3), 1390/1700.0),
-                                robot.rightShooter.tasks.runFor(Seconds.of(3), 1390/1700.0),
+                                robot.leftShooter.tasks.runFor(Seconds.of(3), 1430/1700.0),
+                                robot.rightShooter.tasks.runFor(Seconds.of(3), 1430/1700.0),
                                 robot.intake.tasks.runFor(Seconds.of(3), 0.8),
                                 robot.transfer.tasks.runFor(Seconds.of(3), 0.8)
                         ).after(Seconds.of(2.5))
