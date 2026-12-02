@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import com.acmerobotics.roadrunner.Vector2d;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.AutonomousBunyipsOpMode;
 import au.edu.sa.mbhs.studentrobotics.bunyipslib.tasks.groups.ParallelTaskGroup;
@@ -18,6 +19,7 @@ import au.edu.sa.mbhs.studentrobotics.bunyipslib.transforms.StartingConfiguratio
 import dev.frozenmilk.util.cell.RefCell;
 
 @Autonomous(name = "Red Solo Auto")
+@Disabled
 public class RedSoloAuto extends AutonomousBunyipsOpMode {
     private final Specter robot = new Specter();
 
