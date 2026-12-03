@@ -30,7 +30,7 @@ public class RedAutoParkLeft extends AutonomousBunyipsOpMode {
     @Override
     protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         StartingConfiguration.Position start = redLeft()
-                .tile(1.2)
+                .tile(3.04)
                 .rotate(Degrees.of(0))
                 .forward(FieldTile.of(0))
                 .build()
@@ -39,7 +39,7 @@ public class RedAutoParkLeft extends AutonomousBunyipsOpMode {
         robot.drive.makeTrajectory()
 
 
-                .strafeToLinearHeading(new Vector2d(-47, -60), Inches, 0, Degrees)
+                .strafeToLinearHeading(new Vector2d(-47, -58), Inches, 90, Degrees)
 
 
                 .addTask();

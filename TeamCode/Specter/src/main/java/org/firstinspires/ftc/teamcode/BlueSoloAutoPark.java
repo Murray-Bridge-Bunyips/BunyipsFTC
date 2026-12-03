@@ -44,7 +44,6 @@ public class BlueSoloAutoPark extends AutonomousBunyipsOpMode {
                         new ParallelTaskGroup(
                                 robot.leftShooter.tasks.runFor(Seconds.of(3), 1390/1700.0),
                                 robot.rightShooter.tasks.runFor(Seconds.of(3), 1390/1700.0),
-                                robot.gate.tasks.toggle(),
                                 robot.intake.tasks.runFor(Seconds.of(3), 0.8),
                                 robot.transfer.tasks.runFor(Seconds.of(3), 0.8)
                         ).after(Seconds.of(2.5))
@@ -60,7 +59,7 @@ public class BlueSoloAutoPark extends AutonomousBunyipsOpMode {
                 .waitFor(3)
                 .strafeToLinearHeading(new Vector2d(-23.5, 54), Inches, 90, Degrees)
                 .afterTime(1.25, robot.sweeper.tasks.toggleBoth())
-                .strafeToLinearHeading(new Vector2d(25, 54), Inches, 90, Degrees)
+                .strafeToLinearHeading(new Vector2d(25, 60), Inches, 90, Degrees)
 
 
 

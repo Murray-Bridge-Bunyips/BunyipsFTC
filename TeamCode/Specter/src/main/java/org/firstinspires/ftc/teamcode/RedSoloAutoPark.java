@@ -60,7 +60,7 @@ public class RedSoloAutoPark extends AutonomousBunyipsOpMode {
                 .waitFor(3)
                 .strafeToLinearHeading(new Vector2d(23.5, -54), Inches, 270, Degrees)
                 .afterTime(1.25, robot.sweeper.tasks.toggleBoth())
-                .strafeToLinearHeading(new Vector2d(-25, -54), Inches, 270, Degrees)
+                .strafeToLinearHeading(new Vector2d(-25, -56), Inches, 270, Degrees)
 
 
 

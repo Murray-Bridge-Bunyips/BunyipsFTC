@@ -30,16 +30,16 @@ public class BlueAutoPark extends AutonomousBunyipsOpMode {
     @Override
     protected void onReady(@Nullable RefCell<?> selectedOpMode) {
         StartingConfiguration.Position start = blueLeft()
-                .tile(1.2)
+                .tile(3.04)
                 .rotate(Degrees.of(0))
-                .forward(FieldTile.of(0))
+                .forward(FieldTile.of(-0.1))
                 .build()
                 .save();
         robot.drive.setPose(start.toFieldPose());
         robot.drive.makeTrajectory()
 
 
-                .strafeToLinearHeading(new Vector2d(25, 54), Inches, 0, Degrees)
+                .strafeToLinearHeading(new Vector2d(23.5, 60), Inches, 270, Degrees)
 
 
                 .addTask();
