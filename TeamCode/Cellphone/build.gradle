@@ -1,7 +1,4 @@
 apply from: "../build.common.gradle"
-android {
-    namespace = 'org.firstinspires.ftc.teamcode'
-}
 
 //buildscript {
 //    repositories {
