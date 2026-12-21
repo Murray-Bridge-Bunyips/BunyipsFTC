@@ -1,4 +1,4 @@
-apply from: "../build.common.gradle"
+//apply from: "../build.common.gradle"
 
 //buildscript {
 //    repositories {

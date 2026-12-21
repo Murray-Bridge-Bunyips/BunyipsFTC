@@ -11,8 +11,8 @@ include ':BunyipsLib'
 include ':BunyipsLib:MeepMeep'
 include ':Common'
 project(":Common").projectDir = new File("TeamCode/Common")
-include ':Cellphone'
-project(":Cellphone").projectDir = new File("TeamCode/Cellphone")
+//include ':Cellphone'
+//project(":Cellphone").projectDir = new File("TeamCode/Cellphone")
 include ':Scout'
 project(":Scout").projectDir = new File("TeamCode/Scout")
 include ':ApartmentBot'
